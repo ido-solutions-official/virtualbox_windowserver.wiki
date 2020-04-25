@@ -1,6 +1,7 @@
 ## Linux
 ### Prerequisite
 1. installed `iptable`
+2. have `libqt5x11extras5` installed; [Link Download](https://pkgs.org/download/libqt5x11extras5)
 
 __Step 1__ : get latest virtualbox from their site 
 
