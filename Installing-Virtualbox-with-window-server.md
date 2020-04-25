@@ -1,6 +1,6 @@
 ## Linux
 ### Prerequisite
-1. `sudo apt-get install iptables`
+1. `sudo apt-get install iptables rdesktop xrdp`
 
 __Step 1__ : get latest virtualbox from their site 
 
@@ -58,19 +58,23 @@ Medium created. UUID: 56755f7f-3bdd-41d0-a620-8bf88b20551f
 __Step 6__ : create Storage Controller;
 
 ```
-VBoxManage modifyvm "YourHDNameHere" --ostype Windows2016_64 --memory 2048 
+VBoxManage modifyvm "wserver2016" --ostype Windows2016_64 --memory 2048 
 
 --acpi on --ioapic on --vram 128 --accelerate3d off --nic1 nat 
 
 --nictype1 82545EM --cableconnected1 on --audio alsa --audiocontroller ac97
 ```
 
+***
+
 __Step 7__ : create Storage Controller HDD and DVD drive
 
 ```
 VBoxManage storagectl "wserver2016" --name SATA --add sata --controller IntelAhci --bootable on
-VBoxManage storagectl "YourVMNameHere" --name IDE --add ide --controller PIIX4 --bootable on
+VBoxManage storagectl "wserver2016" --name IDE --add ide --controller PIIX4 --bootable on
 ```
+
+***
 
 __Step 9__ : install the Remote Desktop server which downloaded from step 2.
 
@@ -78,24 +82,37 @@ __Step 9__ : install the Remote Desktop server which downloaded from step 2.
 VBoxManage extpack install /path/to/Oracle_VM_VirtualBox_Extension_Pack-4.3.0-89960.vbox-extpack
 ```
 
+***
+
 __Step 10__ : activate the Remote Desktop server that will start when the VM starts up
 
 ```
-VBoxManage modifyvm "YourVMNameHere" --vrde on --vrdeport 3390 --vrdeaddress 0.0.0.0
-VBoxManage modifyvm "YourVMNameHere" --natpf1 "winrdp,tcp,,3389,,3389"
+VBoxManage modifyvm "wserver2016" --vrde on --vrdeport 3390 --vrdeaddress 0.0.0.0
+VBoxManage modifyvm "wserver2016" --natpf1 "winrdp,tcp,,3389,,3389"
 ```
+***
 
-If you’re using iptables, which I hope you are, you will also need to allow the connection through.
-/sbin/iptables -A INPUT -p tcp -m tcp --dport 3390 -j ACCEPT
+__Step 11__ : allow the connection through using iptable.
 
-start the VM.
-VBoxHeadless --startvm "YourVMNameHere" -e "TCP/Ports=3390" &
+`sudo iptables -A INPUT -p tcp -m tcp --dport 3390 -j ACCEPT`
+
+***
+__Step 12__ : try starting the VM.
+
+`VBoxHeadless --startvm "wserver2016" -e "TCP/Ports=3390" &`
+
+***
+__Step 13__ : connnect to VM using microsoft remote desktop.
 
 Microsoft Remote Desktop Connection tool to connect to the VM at your host server’s IP and port 3390 e.g. running 
 "mstsc 102.134.142.13:3390"
 
-Shutdown Windows Server and disable the vrde flag with the following.
-VBoxManage modifyvm "YourVMServerName" --vrde off
+***
+__Step 14__ : from step 10, Turn off vrde flag.
+
+`VBoxManage modifyvm "wserver2016" --vrde off`
+
+***
 
 
 
