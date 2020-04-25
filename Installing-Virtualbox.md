@@ -1,6 +1,6 @@
 ## Linux
 ### Prerequisite
-1. installed `sudo apt-get install libqt5x11extras5 iptables`
+1. `sudo apt-get install libqt5x11extras5 iptables`
 
 __Step 1__ : get latest virtualbox from their site 
 
