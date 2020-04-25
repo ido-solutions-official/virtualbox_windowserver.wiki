@@ -122,6 +122,10 @@ Enable port 3389 in iptables. You may also want to add the line to your /etc/rc.
 
 /sbin/iptables -A INPUT -p tcp -m tcp --dport 3389 -j ACCEPT
 
+***
+Special : create script to run VM easily
+
+```
 #! /bin/sh
 # /etc/init.d/YourVMNameHere
 # Edit these variables!
@@ -149,19 +153,23 @@ case "$1" in
 esac
 
 exit 0
-
+```
 
 Add the init.d script to run at startup and stop before the rest of the server shuts down.
 update-rc.d YourVMNameHere defaults 99 01
 
 
 You can now start/stop/poweroff the server using the following commands
-
+```
 service YourVMNameHere start
 
 service YourVMNameHere stop
 
 service YourVMNameHere poweroff
+```
+
+***
+
 
 __Step 8__ : Mount Them to VM;
 The location will most likely be in your home directory e.g. /home/aim-ido/VirtualBox\ VMs/YourHDNameHere.vdi.
