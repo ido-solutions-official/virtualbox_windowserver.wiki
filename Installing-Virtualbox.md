@@ -2,7 +2,7 @@
 ### Prerequisite
 1. `sudo apt-get install libqt5x11extras5 iptables`
 
-__Step 1__ : get latest virtualbox from their site 
+__Step 1__ : get latest virtualbox from their site (as of 2020, ver 6.1.6)
 
 https://www.virtualbox.org/wiki/Linux_Downloads
 
