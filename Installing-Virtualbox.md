@@ -1,4 +1,7 @@
 ## Linux
+### Prerequisite
+1. installed `iptable`
+
 __Step 1__ : get latest virtualbox from their site 
 
 https://www.virtualbox.org/wiki/Linux_Downloads
