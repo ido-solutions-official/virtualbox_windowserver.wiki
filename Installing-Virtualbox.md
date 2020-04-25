@@ -4,11 +4,12 @@
 
 __Step 1__ : get latest virtualbox from their site 
 
+https://www.virtualbox.org/wiki/Linux_Downloads
+
 **Note** : each versions required different packages. 
 
 as of 2020, ver 6.1.6, required `sudo apt-get install libqt5x11extras5 iptables`
 
-https://www.virtualbox.org/wiki/Linux_Downloads
 
 __Step 2__ : get Oracle Extension pack
 
