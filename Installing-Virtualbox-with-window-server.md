@@ -104,8 +104,9 @@ __Step 12__ : try starting the VM.
 ***
 __Step 13__ : connnect to VM using microsoft remote desktop.
 
-Microsoft Remote Desktop Connection tool to connect to the VM at your host server’s IP and port 3390 e.g. running 
-"mstsc 102.134.142.13:3390"
+Microsoft Remote Desktop Connection tool to connect to the VM at your host server’s IP and port 3390 
+
+e.g. running `rdesktop 102.134.142.13:3390`
 
 ***
 __Step 14__ : from step 10, Turn off vrde flag.
